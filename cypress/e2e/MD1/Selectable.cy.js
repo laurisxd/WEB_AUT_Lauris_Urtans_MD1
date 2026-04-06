@@ -22,6 +22,13 @@ describe('Demo QA', () => {
         cy.get('#demo-tabpane-grid').find('li').eq(3).should('have.class', 'active');
         cy.get('#demo-tabpane-grid').find('li').eq(5).should('have.class', 'active');
         cy.get('#demo-tabpane-grid').find('li').eq(7).should('have.class', 'active');   
-    });
+    
+        // Validate that the numbers are not selected.
+        cy.get('#demo-tabpane-grid').find('li').eq(0).should('not.have.class', 'active');
+        cy.get('#demo-tabpane-grid').find('li').eq(2).should('not.have.class', 'active'); 
+        cy.get('#demo-tabpane-grid').find('li').eq(4).should('not.have.class', 'active');
+        cy.get('#demo-tabpane-grid').find('li').eq(6).should('not.have.class', 'active');
+        cy.get('#demo-tabpane-grid').find('li').eq(8).should('not.have.class', 'active');
+      });
   });
 });
